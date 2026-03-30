@@ -1,0 +1,253 @@
+/* ===========================
+   F1 LEGENDS — stats.css
+   =========================== */
+ 
+/* ─── SECCIÓN GENERAL ─── */
+.stats-page-section {
+    padding: 20px 0;
+}
+ 
+.stats-block-title {
+    margin-bottom: 30px;
+}
+ 
+.stats-block-title .eyebrow {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+}
+ 
+.stats-block-title h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+}
+ 
+/* ─── LOADING SPINNER ─── */
+.loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 60px 0;
+    color: var(--gray);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+}
+ 
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(225, 6, 0, 0.2);
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+ 
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+ 
+/* ─── ERROR ─── */
+.error-msg {
+    text-align: center;
+    padding: 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    color: var(--red);
+    border: 1px solid rgba(225, 6, 0, 0.3);
+    border-radius: 12px;
+}
+ 
+/* ─── SESSION CARD ─── */
+.session-card {
+    background: var(--card-bg);
+    border: 2px solid var(--red);
+    border-radius: 12px;
+    padding: 32px;
+}
+ 
+.session-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    color: var(--white);
+    margin-bottom: 20px;
+}
+ 
+.session-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+ 
+.session-meta-item {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 14px 20px;
+    min-width: 160px;
+}
+ 
+.session-meta-item .meta-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    display: block;
+    margin-bottom: 6px;
+}
+ 
+.session-meta-item .meta-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(13px, 1.5vw, 16px);
+    color: var(--white);
+    font-weight: 700;
+}
+ 
+/* ─── STANDINGS TABLE ─── */
+.standings-table {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+}
+ 
+.standings-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 100px;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s;
+}
+ 
+.standings-row:last-child {
+    border-bottom: none;
+}
+ 
+.standings-row:hover {
+    background: rgba(225, 6, 0, 0.05);
+}
+ 
+.standings-row.header {
+    background: rgba(225, 6, 0, 0.1);
+    border-bottom: 2px solid var(--red);
+}
+ 
+.standings-row.header span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+}
+ 
+.standing-pos {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 900;
+    color: var(--red);
+}
+ 
+.standing-pos.gold   { color: #FFD700; }
+.standing-pos.silver { color: #C0C0C0; }
+.standing-pos.bronze { color: #CD7F32; }
+ 
+.standing-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(12px, 1.5vw, 15px);
+    color: var(--white);
+    font-weight: 700;
+}
+ 
+.standing-team {
+    font-size: 13px;
+    color: var(--gray);
+}
+ 
+.standing-points {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(14px, 1.8vw, 18px);
+    font-weight: 900;
+    color: var(--white);
+    text-align: right;
+}
+ 
+/* ─── DRIVER CARDS ─── */
+.driver-mini-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.3s, transform 0.3s;
+}
+ 
+.driver-mini-card:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+}
+ 
+.driver-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 900;
+    color: var(--red);
+    min-width: 50px;
+    text-align: center;
+    line-height: 1;
+}
+ 
+.driver-mini-info .driver-mini-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(12px, 1.3vw, 14px);
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+ 
+.driver-mini-info .driver-mini-team {
+    font-size: 12px;
+    color: var(--gray);
+}
+ 
+.driver-mini-info .driver-mini-country {
+    font-size: 11px;
+    color: var(--red);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+ 
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+    .standings-row {
+        grid-template-columns: 46px 1fr 80px;
+        padding: 14px 16px;
+    }
+ 
+    .standing-team {
+        display: none;
+    }
+ 
+    .session-meta-item {
+        min-width: 130px;
+    }
+}
+ 
+@media (max-width: 480px) {
+    .standings-row {
+        grid-template-columns: 40px 1fr 70px;
+        padding: 12px;
+    }
+}

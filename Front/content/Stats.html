@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Legends — Stats</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/f1 styles/mainCards.css">
+    <link rel="stylesheet" href="../css/f1 styles/stats.css">
+</head>
+ 
+<body>
+ 
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="f1.html">
+                <img src="../img/f1/logo.copia.png" alt="Logo F1">
+            </a>
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="f1.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="drivers.html">Drivers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cars.html">Cars</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="stats.html">Stats</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+ 
+    <hr id="hred">
+ 
+    <section class="banner">
+        <img src="../img/f1/barras.png" alt="lineas">
+    </section>
+ 
+    <section class="title">
+        <div class="line"></div>
+        <h1>Live F1 Stats</h1>
+        <div class="line"></div>
+    </section>
+ 
+    <!-- ÚLTIMA SESIÓN -->
+    <section class="stats-page-section container my-5">
+        <div class="stats-block-title">
+            <span class="eyebrow">OpenF1 API</span>
+            <h2>Latest Session</h2>
+        </div>
+        <div id="session-info" class="session-card">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading session data...</p>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- CLASIFICACIÓN DE PILOTOS -->
+    <section class="stats-page-section container my-5">
+        <div class="stats-block-title">
+            <span class="eyebrow">Championship</span>
+            <h2>Driver Standings</h2>
+        </div>
+        <div id="driver-standings" class="standings-table">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading driver standings...</p>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- PILOTOS DE LA SESIÓN -->
+    <section class="stats-page-section container my-5">
+        <div class="stats-block-title">
+            <span class="eyebrow">Current Grid</span>
+            <h2>Drivers on Track</h2>
+        </div>
+        <div id="drivers-grid" class="row g-3">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading drivers...</p>
+            </div>
+        </div>
+    </section>
+ 
+    <section class="banner mb-4">
+        <img src="../img/f1/barras.png" alt="lineas">
+    </section>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JS/f1/stats.js"></script>
+</body>
+</html>
