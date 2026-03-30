@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 legends</title>
+    <!-- Bootstrap 5 -->
+    <link href="../css/Bootstrap/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/f1 styles/f1page.css">
+</head>
+ 
+<body>
+ 
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="f1.html">
+                <img src="../img/f1/logo.copia.png" alt="Logo F1">
+            </a>
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="f1.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="drivers.html">Drivers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cars.html">Cars</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+ 
+    <hr id="hred">
+ 
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="speed-lines">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">Formula 1 · History · Speed · Legends</div>
+            <h1>
+                The Art of
+                <span>Speed</span>
+            </h1>
+            <p class="hero-sub">
+                Discover the legendary drivers and iconic machines that shaped the world's most thrilling motorsport — from the front row to the chequered flag.
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="drivers.html" class="btn">Explore Drivers</a>
+                <a href="cars.html" class="btn">Explore Cars</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+ 
+    <!-- HOME 1 -->
+    <section class="home1">
+        <div class="banner">
+            <img src="../img/f1/barras.png" alt="banner">
+        </div>
+ 
+        <div class="medio">
+            <p class="description">
+                Experience the thrill of Formula 1 racing while discovering the legendary cars and iconic drivers who shaped its history. From groundbreaking engineering to fearless competition, explore a world where speed, precision, and innovation come together at the highest level of motorsport.
+            </p>
+ 
+            <div class="cards">
+                <div class="card">
+                    <h2>Drivers</h2>
+                    <img src="../img/f1/driver.jpg" alt="Driver">
+                    <a href="drivers.html" class="btn" target="_self">Explore Drivers</a>
+                </div>
+                <div class="card">
+                    <h2>Cars</h2>
+                    <img src="../img/f1/car.jpg" alt="car">
+                    <a href="cars.html" class="btn" target="_self">Explore Cars</a>
+                </div>
+            </div>
+        </div>
+ 
+        <div class="banner">
+            <img src="../img/f1/barras.png" alt="banner">
+        </div>
+    </section>
+
+
+    <!-- STATS -->
+    <section class="stats-section">
+        <h2>F1 By The Numbers</h2>
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="stat-box">
+                        <span class="stat-number">75+</span>
+                        <span class="stat-label">Years of F1</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-box">
+                        <span class="stat-number">34</span>
+                        <span class="stat-label">World Champions</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-box">
+                        <span class="stat-number">1100+</span>
+                        <span class="stat-label">Races Run</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-box">
+                        <span class="stat-number">370</span>
+                        <span class="stat-label">km/h Top Speed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- HOME 2 -->
+
+    <section class="home2">
+        <h1>Did you know?</h1>
+        <p id="did-you-know-text">A Formula 1 steering wheel is incredibly complex — it can have 20 or more buttons, switches, and rotary dials, allowing the driver to control things like brake balance, engine modes, fuel usage, and even communication with the team, all while racing at over 300 km/h. It's often compared more to a small computer than a traditional steering wheel!</p>
+    </section>
+
+ 
+    <!-- HOME 3 — CARRUSEL FEATURED DRIVER -->
+    <section class="home3">
+        <h1 id="fd-title">Featured Drivers</h1>
+ 
+        <div class="content-drivers">
+            <div>
+                <img src="../img/f1/max.png" alt="driver image">
+            </div>
+            <div class="info-driver">
+                <p><strong>Name:</strong> Max Verstappen</p>
+                <p><strong>Championships:</strong> 4</p>
+                <p><strong>Wins:</strong> 71</p>
+                <p><strong>Description:</strong> Four-time world champion known for his aggressive and precise driving style. The youngest race winner in F1 history.</p>
+                <a href="drivers.html" class="btn" target="_self">Learn More</a>
+            </div>
+        </div>
+ 
+        <div class="carousel-controls">
+            <button class="carousel-btn" id="carousel-prev">&#8592;</button>
+            <div class="carousel-dots">
+                <button class="carousel-dot active"></button>
+                <button class="carousel-dot"></button>
+                <button class="carousel-dot"></button>
+            </div>
+            <button class="carousel-btn" id="carousel-next">&#8594;</button>
+        </div>
+    </section>
+ 
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- F1 JS -->
+    <script src="../JS/f1/f1.js"></script>
+</body>
+</html>
