@@ -1,5 +1,5 @@
 /* ===========================
-F1 LEGENDS — f1.js
+   F1 LEGENDS — f1.js
    =========================== */
  
  
@@ -64,11 +64,9 @@ const cardData = {
  
 // ─── CARD FLIP ─────────────────────────────────────────────────────────────
  
-// Función asíncrona que carga el contenido del reverso antes de voltear
 const flipCard = async (cardElement, key) => {
     const back = cardElement.querySelector(".card-back");
  
-    // Si ya está volteada la regresamos
     if (cardElement.classList.contains("flipped")) {
         cardElement.classList.remove("flipped");
         await new Promise(resolve => setTimeout(resolve, 600));
@@ -76,12 +74,10 @@ const flipCard = async (cardElement, key) => {
         return;
     }
  
-    // Cargamos datos asincrónicamente antes de mostrar el reverso
     const data = await new Promise(resolve => {
         setTimeout(() => resolve(cardData[key]), 100);
     });
  
-    // Construimos el reverso con video local
     back.innerHTML = `
         <div class="card-back-video">
             <video autoplay muted loop playsinline>
@@ -94,7 +90,6 @@ const flipCard = async (cardElement, key) => {
         </div>
     `;
  
-    // Botón Back — event listener directo al elemento recién creado
     back.querySelector(".btn-flip-back").addEventListener("click", (e) => {
         e.preventDefault();
         flipCard(cardElement, key);
@@ -104,9 +99,8 @@ const flipCard = async (cardElement, key) => {
 };
  
  
-// ─── FUNCIÓN ASÍNCRONA CARRUSEL ────────────────────────────────────────────
+// ─── CARRUSEL FEATURED DRIVER ──────────────────────────────────────────────
  
-// Función asíncrona que carga el nuevo piloto con una pequeña transición de fade
 const loadDriver = async (index) => {
     const img        = document.querySelector(".content-drivers img");
     const infoDriver = document.querySelector(".info-driver");
@@ -134,9 +128,20 @@ const loadDriver = async (index) => {
 };
  
  
-// ─── TODO LO QUE NECESITA EL DOM — UN SOLO DOMContentLoaded ───────────────
+// ─── UN SOLO DOMContentLoaded PARA TODO ────────────────────────────────────
  
 document.addEventListener("DOMContentLoaded", () => {
+ 
+    // ── Menú hamburguesa — funciona en todas las páginas ────────────────────
+    const burgerBtn = document.getElementById("burgerBtn");
+    const f1Nav     = document.getElementById("f1Nav");
+ 
+    if (burgerBtn && f1Nav) {
+        burgerBtn.addEventListener("click", function() {
+            f1Nav.classList.toggle("open");
+            this.classList.toggle("active");
+        });
+    }
  
     // ── Carrusel ────────────────────────────────────────────────────────────
     let currentDriver = 0;
@@ -207,7 +212,6 @@ document.addEventListener("DOMContentLoaded", () => {
  
     if (didYouKnowText) {
  
-        // Función anónima — elige un fact diferente al actual
         const getNextFact = () => {
             let next = Math.floor(Math.random() * didYouKnowFacts.length);
             if (next === lastFactIndex) {
@@ -217,7 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return didYouKnowFacts[next];
         };
  
-        // Función asíncrona para el fade entre textos
         const changeFact = async () => {
             didYouKnowText.style.opacity = "0";
             await new Promise(resolve => setTimeout(resolve, 800));
@@ -225,18 +228,15 @@ document.addEventListener("DOMContentLoaded", () => {
             didYouKnowText.style.opacity = "1";
         };
  
-        // Timer automático cada 6 segundos
         let factTimer = setInterval(() => changeFact(), 6000);
  
-        // Al pasar el mouse — pausa el timer para que el usuario pueda leer
         didYouKnowText.addEventListener("mouseover", () => {
             clearInterval(factTimer);
         });
  
-        // Al sacar el mouse — reanuda el timer
         didYouKnowText.addEventListener("mouseout", () => {
             factTimer = setInterval(() => changeFact(), 6000);
         });
     }
-
+ 
 }); // fin DOMContentLoaded

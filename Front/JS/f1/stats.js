@@ -1,42 +1,44 @@
 /* ===========================
-   F1 LEGENDS — stats.js
-   =========================== */
- 
-const API = "https://api.openf1.org/v1";
- 
-// ─── FUNCIÓN GENÉRICA PARA FETCH ───────────────────────────────────────────
-// Función asíncrona reutilizable para cualquier endpoint de la API
-const fetchF1Data = async (endpoint) => {
-    const response = await fetch(`${API}/${endpoint}`);
+F1 LEGENDS — stats.js
+APIs: f1api.dev + OpenF1
+=========================== */
+
+const F1API  = "https://f1api.dev/api";
+const OPENF1 = "https://api.openf1.org/v1";
+
+// ─── FUNCIÓN GENÉRICA FETCH ─────────────────────────────────────────────────
+// Función asíncrona reutilizable para cualquier endpoint
+const fetchData = async (url) => {
+    const response = await fetch(url);
     if (!response.ok) throw new Error(`Error ${response.status}: ${response.statusText}`);
     return response.json();
 };
- 
+
 // ─── MOSTRAR ERROR ──────────────────────────────────────────────────────────
 const showError = (containerId, message) => {
     document.getElementById(containerId).innerHTML = `
         <div class="error-msg">
             <p>⚠ ${message}</p>
-            <p style="font-size:11px; margin-top:8px; color: var(--gray)">Check your connection or try again later.</p>
+            <p style="font-size:11px; margin-top:8px; color:var(--gray)">
+                Check your connection or try again later.
+            </p>
         </div>
     `;
 };
- 
-// ─── ÚLTIMA SESIÓN ──────────────────────────────────────────────────────────
+
+// ─── ÚLTIMA SESIÓN (OpenF1) ─────────────────────────────────────────────────
 const loadSession = async () => {
     try {
-        // Traemos la sesión más reciente
-        const sessions = await fetchF1Data("sessions?session_key=latest");
+        const sessions = await fetchData(`${OPENF1}/sessions?session_key=latest`);
         const session  = sessions[0];
- 
-        if (!session) throw new Error("No session data found");
- 
+        if (!session) throw new Error("No session data");
+
         const date = new Date(session.date_start).toLocaleDateString("en-GB", {
             day: "numeric", month: "long", year: "numeric"
         });
- 
+
         document.getElementById("session-info").innerHTML = `
-            <h3>${session.meeting_name || "Unknown Meeting"}</h3>
+            <h3>${session.meeting_name || session.country_name + " Grand Prix" || "Latest Session"}</h3>
             <div class="session-meta">
                 <div class="session-meta-item">
                     <span class="meta-label">Session</span>
@@ -66,17 +68,15 @@ const loadSession = async () => {
     }
 };
  
-// ─── CLASIFICACIÓN DE PILOTOS ───────────────────────────────────────────────
+// ─── CLASIFICACIÓN DE PILOTOS (f1api.dev) ──────────────────────────────────
 const loadDriverStandings = async () => {
     try {
-        const standings = await fetchF1Data("championship_drivers?session_key=latest");
+        const data = await fetchData(`${F1API}/current/drivers-championship?limit=25`);
+        const standings = data.drivers_championship;
  
         if (!standings || standings.length === 0) throw new Error("No standings data");
  
-        // Ordenamos por puntos de mayor a menor
-        const sorted = standings.sort((a, b) => b.points - a.points);
- 
-        // Función anónima que devuelve la clase de color según posición
+        // Función anónima — color por posición
         const getPosClass = (pos) => {
             if (pos === 1) return "gold";
             if (pos === 2) return "silver";
@@ -84,14 +84,17 @@ const loadDriverStandings = async () => {
             return "";
         };
  
-        const rowsHTML = sorted.map((driver, index) => {
-            const pos = index + 1;
+        const rowsHTML = standings.map(entry => {
+            const pos  = entry.position;
+            const name = `${entry.driver.name} ${entry.driver.surname}`;
+            const team = entry.team?.teamName || "—";
+ 
             return `
                 <div class="standings-row">
                     <span class="standing-pos ${getPosClass(pos)}">${pos}</span>
-                    <span class="standing-name">${driver.full_name || driver.broadcast_name || "—"}</span>
-                    <span class="standing-team">${driver.team_name || "—"}</span>
-                    <span class="standing-points">${driver.points} pts</span>
+                    <span class="standing-name">${name}</span>
+                    <span class="standing-team">${team}</span>
+                    <span class="standing-points">${entry.points} pts</span>
                 </div>
             `;
         }).join("");
@@ -111,40 +114,126 @@ const loadDriverStandings = async () => {
     }
 };
  
-// ─── PILOTOS EN PISTA ───────────────────────────────────────────────────────
-const loadDriversGrid = async () => {
+// ─── CLASIFICACIÓN DE CONSTRUCTORES (f1api.dev) ─────────────────────────────
+const loadConstructorStandings = async () => {
     try {
-        const drivers = await fetchF1Data("drivers?session_key=latest");
+        const data = await fetchData(`${F1API}/current/constructors-championship?limit=15`);
+        const standings = data.constructors_championship;
  
-        if (!drivers || drivers.length === 0) throw new Error("No drivers data");
+        if (!standings || standings.length === 0) throw new Error("No constructors data");
  
-        // Ordenamos por número de piloto
-        const sorted = drivers.sort((a, b) => a.driver_number - b.driver_number);
+        const getPosClass = (pos) => {
+            if (pos === 1) return "gold";
+            if (pos === 2) return "silver";
+            if (pos === 3) return "bronze";
+            return "";
+        };
  
-        const cardsHTML = sorted.map(driver => `
-            <div class="col-12 col-sm-6 col-lg-4">
-                <div class="driver-mini-card">
-                    <div class="driver-number">${driver.driver_number}</div>
-                    <div class="driver-mini-info">
-                        <div class="driver-mini-name">${driver.full_name || driver.broadcast_name || "—"}</div>
-                        <div class="driver-mini-team">${driver.team_name || "—"}</div>
-                        <div class="driver-mini-country">${driver.country_code || "—"}</div>
-                    </div>
+        const rowsHTML = standings.map(entry => {
+            const pos = entry.position;
+            return `
+                <div class="standings-row">
+                    <span class="standing-pos ${getPosClass(pos)}">${pos}</span>
+                    <span class="standing-name">${entry.team.teamName}</span>
+                    <span class="standing-team">${entry.team.country || "—"}</span>
+                    <span class="standing-points">${entry.points} pts</span>
                 </div>
+            `;
+        }).join("");
+ 
+        document.getElementById("constructor-standings").innerHTML = `
+            <div class="standings-row header">
+                <span>Pos</span>
+                <span>Team</span>
+                <span>Country</span>
+                <span style="text-align:right">Points</span>
             </div>
-        `).join("");
- 
-        document.getElementById("drivers-grid").innerHTML = cardsHTML;
- 
+            ${rowsHTML}
+        `;
     } catch (error) {
-        showError("drivers-grid", "Could not load drivers grid.");
-        console.error("Drivers error:", error);
+        showError("constructor-standings", "Could not load constructor standings.");
+        console.error("Constructors error:", error);
     }
 };
  
-// ─── INICIALIZAR TODO AL CARGAR EL DOM ─────────────────────────────────────
+// ─── ÚLTIMAS CARRERAS (f1api.dev) ───────────────────────────────────────────
+// Usamos current/last para la última carrera y buscamos resultados por año/ronda
+const loadRecentRaces = async () => {
+    try {
+        // Traemos la última carrera directamente
+        const lastData = await fetchData(`${F1API}/current/last`);
+        const lastRace = lastData.race?.[0];
+        if (!lastRace) throw new Error("No race data");
+ 
+        const season     = lastData.season;
+        const lastRound  = lastData.round;
+ 
+        // Calculamos las últimas 5 rondas disponibles
+        const rounds = [];
+        for (let r = lastRound; r > Math.max(0, lastRound - 5); r--) {
+            rounds.push(r);
+        }
+ 
+        // Función anónima que construye la card de cada carrera
+        const buildCard = (race, round) => {
+            const date = race.schedule?.race?.date
+                ? new Date(race.schedule.race.date).toLocaleDateString("en-GB", {
+                    day: "numeric", month: "short", year: "numeric"
+                })
+                : "—";
+            const name   = race.raceName || `${race.circuit?.country || ""} Grand Prix`;
+            const winner = race.winner
+                ? `${race.winner.name} ${race.winner.surname}`
+                : "TBD";
+            const team   = race.teamWinner?.teamName || "—";
+ 
+            return `
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="race-card">
+                        <div class="race-round">Round ${round}</div>
+                        <div class="race-name">${name}</div>
+                        <div class="race-circuit">${race.circuit?.circuitName || "—"}</div>
+                        <div class="race-date">${date}</div>
+                        <div class="race-winner">🏆 ${winner}</div>
+                        <div class="race-country">${team}</div>
+                    </div>
+                </div>
+            `;
+        };
+ 
+        // Traemos todas las rondas en paralelo
+        const raceRequests = rounds.map(r => fetchData(`${F1API}/${season}/${r}`));
+        const results      = await Promise.allSettled(raceRequests);
+ 
+        const cardsHTML = results
+            .map((result, i) => {
+                if (result.status === "fulfilled") {
+                    const race = result.value.race?.[0];
+                    if (race) return buildCard(race, rounds[i]);
+                }
+                return "";
+            })
+            .filter(Boolean)
+            .join("");
+ 
+        document.getElementById("recent-races").innerHTML = cardsHTML || `
+            <div class="error-msg"><p>No completed races available.</p></div>
+        `;
+ 
+    } catch (error) {
+        showError("recent-races", "Could not load recent races.");
+        console.error("Races error:", error);
+    }
+};
+ 
+// ─── INICIALIZAR TODO ───────────────────────────────────────────────────────
+// Usamos Promise.all para lanzar todas las llamadas en paralelo
+// así la página no espera una por una sino que cargan al mismo tiempo
 document.addEventListener("DOMContentLoaded", () => {
-    loadSession();
-    loadDriverStandings();
-    loadDriversGrid();
+    Promise.all([
+        loadSession(),
+        loadDriverStandings(),
+        loadConstructorStandings(),
+        loadRecentRaces()
+    ]);
 });

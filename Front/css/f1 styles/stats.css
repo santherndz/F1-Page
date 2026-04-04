@@ -117,27 +117,23 @@
     border: 1px solid rgba(255,255,255,0.06);
     border-radius: 12px;
     overflow: hidden;
+    width: 100%;
 }
  
 .standings-row {
     display: grid;
-    grid-template-columns: 60px 1fr 1fr 100px;
+    grid-template-columns: 55px 1fr 140px 80px;
     align-items: center;
-    padding: 16px 24px;
+    padding: 14px 20px;
     border-bottom: 1px solid rgba(255,255,255,0.05);
     transition: background 0.2s;
 }
  
-.standings-row:last-child {
-    border-bottom: none;
-}
- 
-.standings-row:hover {
-    background: rgba(225, 6, 0, 0.05);
-}
+.standings-row:last-child { border-bottom: none; }
+.standings-row:hover { background: rgba(225,6,0,0.05); }
  
 .standings-row.header {
-    background: rgba(225, 6, 0, 0.1);
+    background: rgba(225,6,0,0.1);
     border-bottom: 2px solid var(--red);
 }
  
@@ -151,7 +147,7 @@
  
 .standing-pos {
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(18px, 2.5vw, 26px);
+    font-size: 24px;
     font-weight: 900;
     color: var(--red);
 }
@@ -162,22 +158,25 @@
  
 .standing-name {
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(12px, 1.5vw, 15px);
+    font-size: 13px;
     color: var(--white);
     font-weight: 700;
+    padding-right: 8px;
 }
  
 .standing-team {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--gray);
+    padding-right: 8px;
 }
  
 .standing-points {
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(14px, 1.8vw, 18px);
+    font-size: 14px;
     font-weight: 900;
     color: var(--white);
     text-align: right;
+    white-space: nowrap;
 }
  
 /* ─── DRIVER CARDS ─── */
@@ -229,25 +228,97 @@
     margin-top: 2px;
 }
  
+/* ─── RACE CARDS ─── */
+.race-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 24px;
+    transition: border-color 0.3s, transform 0.3s;
+    height: 100%;
+}
+ 
+.race-card:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+}
+ 
+.race-round {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+}
+ 
+.race-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(13px, 1.4vw, 16px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+ 
+.race-circuit {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 6px;
+}
+ 
+.race-date {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    color: var(--white);
+    margin-bottom: 4px;
+}
+ 
+.race-winner {
+    font-size: 13px;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 4px;
+    margin-top: 8px;
+}
+ 
+.race-country {
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+ 
+/* ─── STANDING SHORT NAME ─── */
+.standing-short {
+    font-size: 11px;
+    color: var(--red);
+    margin-left: 6px;
+    font-family: 'Orbitron', sans-serif;
+}
+ 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
     .standings-row {
         grid-template-columns: 46px 1fr 80px;
-        padding: 14px 16px;
+        padding: 12px 16px;
     }
  
-    .standing-team {
-        display: none;
-    }
+    /* Ocultar columna team/country en datos y en el header */
+    .standing-team { display: none; }
+    .standings-row.header span:nth-child(3) { display: none; }
  
-    .session-meta-item {
-        min-width: 130px;
-    }
+    .standing-pos { font-size: 18px; }
+    .standing-points { font-size: 13px; }
+    .session-meta-item { min-width: 130px; }
 }
  
 @media (max-width: 480px) {
     .standings-row {
-        grid-template-columns: 40px 1fr 70px;
-        padding: 12px;
+        grid-template-columns: 38px 1fr 70px;
+        padding: 10px 12px;
     }
+ 
+    .standing-pos { font-size: 15px; }
+    .standing-name { font-size: 10px; }
+    .standing-points { font-size: 12px; }
 }

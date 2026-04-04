@@ -1,3 +1,7 @@
+/* ===========================
+   F1 LEGENDS — mainCards.css
+   =========================== */
+ 
 :root {
     --red: #e10600;
     --dark: rgb(16, 18, 34);
@@ -5,58 +9,114 @@
     --gray: #a0a4b8;
     --card-bg: #0b0d1a;
 }
-
+ 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', sans-serif;
 }
-
+ 
 body {
     background: var(--dark);
     color: var(--white);
 }
-
-/* ─── NAVBAR ─── */
-.navbar {
+ 
+/* ─── HEADER ─── */
+.f1-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 32px;
+}
+ 
+.f1-header-line {
+    height: 3px;
+    background: var(--red);
+}
+ 
+.f1-logo img {
+    height: 58px;
+    display: block;
+}
+ 
+/* ─── BURGER BUTTON ─── */
+.f1-burger {
+    background: none;
+    border: 2px solid var(--red);
+    border-radius: 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1001;
+}
+ 
+.f1-burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--red);
+    transition: 0.3s;
+}
+ 
+/* Animación X al abrir */
+.f1-burger.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.f1-burger.active span:nth-child(2) {
+    opacity: 0;
+}
+.f1-burger.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+ 
+/* ─── NAV MENU ─── */
+.f1-nav {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: 0 !important;
     background: var(--dark) !important;
-    padding: 14px 40px;
-    border-bottom: 3px solid var(--red);
+    border-top: 1px solid rgba(225,6,0,0.3);
+    max-height: 0 !important;
+    overflow: hidden !important;
+    transition: max-height 0.35s ease;
+    z-index: 999;
 }
-
-.navbar-brand img {
-    height: 70px;
+ 
+.f1-nav.open {
+    max-height: 300px !important;
 }
-
-.navbar-nav .nav-link {
+ 
+.f1-nav ul {
+    list-style: none !important;
+    padding: 10px 0 14px !important;
+    margin: 0 !important;
+}
+ 
+.f1-nav ul li a {
+    display: block !important;
     color: var(--white) !important;
-    font-family: "Montserrat", sans-serif;
-    font-size: 18px;
-    font-weight: bold;
-    margin-left: 10px;
+    font-family: "Montserrat", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    padding: 10px 32px !important;
+    text-decoration: none !important;
     transition: color 0.3s;
 }
-
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active {
+ 
+.f1-nav ul li a:hover,
+.f1-nav ul li a.active {
     color: var(--red) !important;
 }
-
-.navbar-toggler {
-    border-color: var(--red);
-}
-
-.navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28225,6,0,1%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
-
-#hred {
-    border: none;
-    background-color: var(--red);
-    height: 4px;
-}
-
+ 
+ 
 /* ─── BANNER ─── */
 .banner {
     padding-bottom: 20px;
@@ -64,13 +124,13 @@ body {
     justify-content: center;
     align-items: center;
 }
-
+ 
 .banner img {
     width: 180px;
     height: auto;
     opacity: 0.2;
 }
-
+ 
 /* ─── TITLE ─── */
 .title {
     padding: 40px 0;
@@ -79,7 +139,7 @@ body {
     align-items: center;
     width: 100%;
 }
-
+ 
 .title h1 {
     font-family: "Orbitron";
     color: var(--red);
@@ -88,14 +148,14 @@ body {
     text-align: center;
     margin: 0;
 }
-
+ 
 .title > .line {
     height: 4px;
     width: 98%;
     background: linear-gradient(90deg, transparent, var(--white));
     box-shadow: 0 0 15px var(--white);
 }
-
+ 
 .line ~ .line {
     height: 4px;
     width: 98%;
@@ -103,7 +163,7 @@ body {
     background: linear-gradient(270deg, transparent, var(--white));
     box-shadow: 0 0 15px var(--white);
 }
-
+ 
 /* ─── CONTAINER ─── */
 .container {
     width: 90%;
@@ -113,7 +173,7 @@ body {
     gap: 30px;
     padding-bottom: 40px;
 }
-
+ 
 /* ─── CARD ─── */
 .card {
     background: var(--card-bg);
@@ -122,12 +182,12 @@ body {
     overflow: hidden;
     transition: 0.3s;
 }
-
+ 
 .card:hover {
     transform: translateY(-10px);
     box-shadow: 0 0 25px rgba(225, 6, 0, 0.4);
 }
-
+ 
 .card-front img {
     width: 100%;
     height: 280px;
@@ -135,35 +195,35 @@ body {
     object-position: top center;
     flex-shrink: 0;
 }
-
+ 
 .info {
     padding: 20px;
 }
-
+ 
 .info h2 {
     font-family: "Orbitron";
     font-size: clamp(18px, 2vw, 28px);
     color: var(--white);
 }
-
+ 
 .info span {
     color: var(--red);
     font-weight: bold;
     font-size: 16px;
 }
-
+ 
 .info p {
     font-size: 15px;
     margin: 15px 0;
     font-weight: bold;
     color: var(--gray);
 }
-
+ 
 .info ul {
     list-style: none;
     margin-top: 10px;
 }
-
+ 
 .info ul li {
     font-size: 15px;
     padding-left: 15px;
@@ -171,7 +231,7 @@ body {
     position: relative;
     color: var(--white);
 }
-
+ 
 .info ul li::before {
     content: "";
     width: 4px;
@@ -181,6 +241,7 @@ body {
     left: 0;
     top: 0;
 }
+ 
 /* ─── BUTTON ─── */
 .btn {
     text-decoration: none;
@@ -196,19 +257,19 @@ body {
     transition: 0.4s;
     display: inline-block;
 }
-
+ 
 .btn:hover {
     background: var(--white);
     color: var(--red);
     transform: scale(1.1);
 }
-
+ 
 .info > a {
     margin-top: 20px;
     display: flex;
     width: fit-content;
 }
-
+ 
 /* ─── CARD FLIP ─── */
 .f1-card {
     perspective: 1200px;
@@ -216,7 +277,7 @@ body {
     background: transparent;
     border: none;
 }
-
+ 
 .f1-card .card-inner {
     position: relative;
     width: 100%;
@@ -224,11 +285,11 @@ body {
     transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
     transform-style: preserve-3d;
 }
-
+ 
 .f1-card.flipped .card-inner {
     transform: rotateY(180deg);
 }
-
+ 
 .card-front,
 .card-back {
     position: absolute;
@@ -238,7 +299,7 @@ body {
     border-radius: 12px;
     overflow: hidden;
 }
-
+ 
 .card-front {
     background: var(--card-bg);
     border: 2px solid var(--red);
@@ -246,11 +307,11 @@ body {
     flex-direction: column;
     transition: box-shadow 0.3s;
 }
-
+ 
 .f1-card:hover .card-front {
     box-shadow: 0 0 25px rgba(225, 6, 0, 0.4);
 }
-
+ 
 .card-back {
     background: var(--card-bg);
     border: 2px solid var(--red);
@@ -258,12 +319,12 @@ body {
     display: flex;
     flex-direction: column;
 }
-
+ 
 .card-back-video {
     flex: 0 0 52%;
     overflow: hidden;
 }
-
+ 
 .card-back-video iframe,
 .card-back-video video {
     width: 100%;
@@ -272,7 +333,7 @@ body {
     display: block;
     object-fit: cover;
 }
-
+ 
 .card-back-info {
     flex: 1;
     padding: 20px;
@@ -281,14 +342,14 @@ body {
     justify-content: space-between;
     overflow-y: auto;
 }
-
+ 
 .card-back-info p {
     font-size: 13px;
     color: var(--white);
     line-height: 1.7;
     margin: 0 0 14px;
 }
-
+ 
 .btn-flip-back {
     background: transparent;
     border: 2px solid var(--red);
@@ -304,50 +365,50 @@ body {
     text-decoration: none;
     display: inline-block;
 }
-
+ 
 .btn-flip-back:hover {
     background: var(--red);
     color: var(--white);
 }
-
+ 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 1024px) {
     .container {
         grid-template-columns: repeat(2, 1fr);
         gap: 25px;
     }
-
+ 
     .card img {
         height: 260px;
     }
-
+ 
     .navbar-brand img {
         height: 55px;
     }
 }
-
+ 
 @media (max-width: 600px) {
     .container {
         grid-template-columns: 1fr;
         width: 95%;
     }
-
+ 
     .card img {
         height: 220px;
     }
-
+ 
     .navbar-brand img {
         height: 45px;
     }
-
+ 
     .title h1 {
         font-size: 20px;
     }
-
+ 
     .banner img {
         width: 120px;
     }
-
+ 
     .btn {
         padding: 12px 28px;
     }

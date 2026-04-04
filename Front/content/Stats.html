@@ -14,28 +14,26 @@
  
 <body>
  
-    <nav class="navbar navbar-expand-lg sticky-top">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand" href="f1.html">
-                <img src="../img/f1/logo.copia.png" alt="Logo F1">
-            </a>
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navMenu"
-                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="f1.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="drivers.html">Drivers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="cars.html">Cars</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="stats.html">Stats</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
- 
-    <hr id="hred">
+    <!-- NAVBAR -->
+        <header class="f1-header">
+        <a href="f1.html" class="f1-logo">
+            <img src="../img/f1/logo.copia.png" alt="Logo F1">
+        </a>
+        <button class="f1-burger" id="burgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="f1-nav" id="f1Nav">
+            <ul>
+            <li><a href="f1.html" class="">Home</a></li>
+            <li><a href="drivers.html" class="">Drivers</a></li>
+            <li><a href="cars.html" class="">Cars</a></li>
+            <li><a href="stats.html" class="active">Stats</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="f1-header-line"></div>
  
     <section class="banner">
         <img src="../img/f1/barras.png" alt="lineas">
@@ -47,10 +45,10 @@
         <div class="line"></div>
     </section>
  
-    <!-- ÚLTIMA SESIÓN -->
+    <!-- ÚLTIMA SESIÓN (OpenF1) -->
     <section class="stats-page-section container my-5">
         <div class="stats-block-title">
-            <span class="eyebrow">OpenF1 API</span>
+            <span class="eyebrow">Live Data</span>
             <h2>Latest Session</h2>
         </div>
         <div id="session-info" class="session-card">
@@ -61,10 +59,10 @@
         </div>
     </section>
  
-    <!-- CLASIFICACIÓN DE PILOTOS -->
+    <!-- CLASIFICACIÓN PILOTOS (f1api.dev) -->
     <section class="stats-page-section container my-5">
         <div class="stats-block-title">
-            <span class="eyebrow">Championship</span>
+            <span class="eyebrow">Current Season</span>
             <h2>Driver Standings</h2>
         </div>
         <div id="driver-standings" class="standings-table">
@@ -75,16 +73,30 @@
         </div>
     </section>
  
-    <!-- PILOTOS DE LA SESIÓN -->
+    <!-- CLASIFICACIÓN CONSTRUCTORES (f1api.dev) -->
     <section class="stats-page-section container my-5">
         <div class="stats-block-title">
-            <span class="eyebrow">Current Grid</span>
-            <h2>Drivers on Track</h2>
+            <span class="eyebrow">Current Season</span>
+            <h2>Constructor Standings</h2>
         </div>
-        <div id="drivers-grid" class="row g-3">
+        <div id="constructor-standings" class="standings-table">
             <div class="loading-spinner">
                 <div class="spinner"></div>
-                <p>Loading drivers...</p>
+                <p>Loading constructor standings...</p>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- CARRERAS RECIENTES (f1api.dev) -->
+    <section class="stats-page-section container my-5">
+        <div class="stats-block-title">
+            <span class="eyebrow">Current Season</span>
+            <h2>Recent Races</h2>
+        </div>
+        <div id="recent-races" class="row g-3">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading recent races...</p>
             </div>
         </div>
     </section>
@@ -93,7 +105,8 @@
         <img src="../img/f1/barras.png" alt="lineas">
     </section>
  
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../JS/f1/stats.js"></script>
+    <script src="../css/Bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../JS/f1/f1.js"></script>
 </body>
 </html>
